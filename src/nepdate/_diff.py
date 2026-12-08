@@ -8,7 +8,7 @@ class DateDiff:
 
     An immutable value: equal breakdowns compare and hash equal. It is written by hand, not with
     ``dataclasses``, because that module pulls 27 more modules into ``import nepdate`` and breaks
-    the ADR-0002 §7 import budget.
+    the import time budget.
 
     Attributes:
         negative: True when the first date is after the second.

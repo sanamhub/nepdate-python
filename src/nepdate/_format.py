@@ -42,7 +42,7 @@ def format_default(year: int, month: int, day: int, lang: Lang) -> str:
 
 
 def format_iso(year: int, month: int, day: int, lang: Lang) -> str:
-    """Format ``YYYY-MM-DD`` with the digits of ``lang`` (D-11).
+    """Format ``YYYY-MM-DD`` with the digits of ``lang``.
 
     Args:
         year: The BS year.

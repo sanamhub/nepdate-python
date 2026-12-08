@@ -1,7 +1,7 @@
 # Changelog
 
 All notable changes to `nepdate-core` (import `nepdate`) and `nepdate-patro` are documented here.
-The two distributions share this file and a version number (ADR-0005). The format follows
+The two distributions share this file and a version number. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
@@ -9,20 +9,20 @@ The two distributions share this file and a version number (ADR-0005). The forma
 
 ### Changed
 
-- `nepdate-patro` requires exactly the same `nepdate-core` version (ADR-0014), not a range of the same minor.
+- `nepdate-patro` requires exactly the same `nepdate-core` version, not a range of the same minor.
 
 ## [1.0.0-rc.1] - 2026-11-04
 
 ### Changed
 
-- The API is stable from 1.0 (hub ADR-0009). No code change in these distributions; released with the family on the 1.0 line.
+- The API is stable from 1.0. No code change in these distributions; released with the family on the 1.0 line.
 
 ## [0.2.0-rc.1] - 2026-11-03
 
 ### Added
 
 - `NepaliDate.year_length`, the number of days in the BS year of a date, 364 through 367. It is
-  the sum of the twelve BS month lengths and replaces the Gregorian `IsLeapYear` (D-12).
+  the sum of the twelve BS month lengths and replaces the Gregorian `IsLeapYear`.
 - `NepaliDate.is_today`, `is_yesterday` and `is_tomorrow`, each taking the zone to read the
   clock in; `None` means Nepal time, as in `today`.
 - `NepaliDate.fromisoformat`, the strict parser under the name a `datetime.date` user expects
@@ -95,5 +95,5 @@ install it with `pip install --pre nepdate-core nepdate-patro`.
   `info` for one day, `coverage` for the data range, and `public_holidays` for the
   gazetted dates.
 - The core distribution is `nepdate-core` on PyPI, because `nepdate` there belongs to an
-  unrelated project; the import name is `nepdate` (ADR-0007).
+  unrelated project; the import name is `nepdate`.
 

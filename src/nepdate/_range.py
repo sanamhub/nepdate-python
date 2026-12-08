@@ -19,7 +19,7 @@ class DateRange:
     """An inclusive range of Bikram Sambat dates.
 
     The two bounds are dates, and a range always holds at least one day: a start after the
-    end is refused, so a range can never be empty (D-01).
+    end is refused, so a range can never be empty.
 
     Examples:
         >>> len(DateRange.month(2080, 5))
@@ -208,7 +208,7 @@ class DateRange:
         return self._start <= other._end and other._start <= self._end
 
     def is_adjacent_to(self, other: DateRange) -> bool:
-        """Whether one range starts the day after the other ends (D-16).
+        """Whether one range starts the day after the other ends.
 
         Args:
             other: The range to test.
@@ -224,7 +224,7 @@ class DateRange:
         )
 
     def intersect(self, other: DateRange) -> DateRange | None:
-        """The days both ranges hold, or None when they do not overlap (D-16).
+        """The days both ranges hold, or None when they do not overlap.
 
         Args:
             other: The range to intersect with.
@@ -271,7 +271,7 @@ class DateRange:
         return parts
 
     def split_by_month(self) -> list[DateRange]:
-        """One range per BS month this range touches, clipped at the ends (D-16).
+        """One range per BS month this range touches, clipped at the ends.
 
         Returns:
             The pieces in date order. The last piece ends at this range's end, including
@@ -293,7 +293,7 @@ class DateRange:
                 year += 1
 
     def split_by_fiscal_quarter(self) -> list[DateRange]:
-        """One range per fiscal quarter this range touches, clipped at the ends (D-16).
+        """One range per fiscal quarter this range touches, clipped at the ends.
 
         Fiscal quarters run Q1 Shrawan to Ashoj, Q2 Kartik to Poush, Q3 Magh to Chaitra
         and Q4 Baishakh to Ashad of the following BS year.
@@ -316,7 +316,7 @@ class DateRange:
             current = quarter.end.add_days(1)
 
     def dates_with_interval(self, interval: int) -> list[NepaliDate]:
-        """Every ``interval`` days from the start, both bounds included (D-16).
+        """Every ``interval`` days from the start, both bounds included.
 
         Args:
             interval: The step in days; it must be at least 1.
@@ -335,7 +335,7 @@ class DateRange:
         return [_from_serial(ordinal) for ordinal in range(start, end + 1, interval)]
 
     def working_days(self, exclude_sunday: bool = False) -> list[NepaliDate]:
-        """Every day except Saturday, and except Sunday when asked (D-16).
+        """Every day except Saturday, and except Sunday when asked.
 
         Args:
             exclude_sunday: Whether Sunday is a non-working day too.
@@ -357,7 +357,7 @@ class DateRange:
         return days
 
     def weekend_days(self, include_sunday: bool = True) -> list[NepaliDate]:
-        """Every Saturday, and Sunday when asked (D-16).
+        """Every Saturday, and Sunday when asked.
 
         Args:
             include_sunday: Whether Sunday is a weekend day too.

@@ -1,6 +1,6 @@
 # Benchmarks
 
-The harness follows [`shared/spec/BENCHMARK.md`](../shared/spec/BENCHMARK.md): the 64 BS dates of
+The harness follows the hub's [benchmark protocol](../shared/spec/BENCHMARK.md): the 64 BS dates of
 section 2 and operations B1 to B8 of section 3. All numbers are pyperf means in nanoseconds per
 single operation. They were measured on 2026-11-16 on the reference machine, which was idle. The
 load of every row is in `benchmarks/results/2026-11-16/summary.json`, and no row is marked

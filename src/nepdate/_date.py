@@ -40,7 +40,7 @@ class NepaliDate:
     Immutable and hashable. Comparisons and hashing use the proleptic Gregorian ordinal
     (``_o``), so dates order chronologically. The private slots are read-only by
     convention only: code that reaches into ``_y`` can overwrite them, accepted for
-    speed (ADR-0002 §2).
+    speed.
 
     Examples:
         >>> NepaliDate(2080, 5, 15).to_date()
@@ -116,7 +116,7 @@ class NepaliDate:
 
     @property
     def year_length(self) -> int:
-        """The number of days in the BS year of this date, 364 through 367 (D-12).
+        """The number of days in the BS year of this date, 364 through 367.
 
         This is the sum of the twelve month lengths, not the Gregorian leap year of
         ``to_date().year``.
@@ -177,7 +177,7 @@ class NepaliDate:
 
     @classmethod
     def today(cls, tz: datetime.tzinfo | None = None) -> NepaliDate:
-        """The current date in ``tz``; None means Nepal time (ADR-0003).
+        """The current date in ``tz``; None means Nepal time.
 
         Args:
             tz: The time zone to read the clock in.
@@ -312,7 +312,7 @@ class NepaliDate:
 
     @classmethod
     def from_ymd_int(cls, n: int) -> NepaliDate:
-        """Build a date from the canonical ``YYYYMMDD`` integer (D-11).
+        """Build a date from the canonical ``YYYYMMDD`` integer.
 
         The three fields are split with C#'s truncating division, so a negative integer
         reaches validation rather than wrapping.
@@ -346,7 +346,7 @@ class NepaliDate:
         return self.from_ordinal(self._o + n)
 
     def days_until(self, other: NepaliDate) -> int:
-        """The signed day count from this date to ``other`` (``other - self``, D-07).
+        """The signed day count from this date to ``other`` (``other - self``).
 
         Args:
             other: The date to count towards.
@@ -464,15 +464,15 @@ class NepaliDate:
         return f"NepaliDate({self._y}, {self._m}, {self._d})"
 
     def isoformat(self) -> str:
-        """The sortable ``YYYY-MM-DD`` form (D-11)."""
+        """The sortable ``YYYY-MM-DD`` form."""
         return format_iso(self._y, self._m, self._d, Lang.EN)
 
     def to_ymd_int(self) -> int:
-        """The canonical ``YYYYMMDD`` integer of this date (D-11)."""
+        """The canonical ``YYYYMMDD`` integer of this date."""
         return self._y * _YMD_YEAR + self._m * _YMD_MONTH + self._d
 
     def to_json(self) -> str:
-        """The JSON text of this date: the quoted ``"YYYY-MM-DD"`` string (D-11).
+        """The JSON text of this date: the quoted ``"YYYY-MM-DD"`` string.
 
         The value is already JSON, so it can be written into a document without another
         encoder; ``from_json`` reads it back.
@@ -481,10 +481,10 @@ class NepaliDate:
 
     @classmethod
     def from_json(cls, text: str) -> NepaliDate:
-        """Parse the JSON string written by ``to_json`` (D-11).
+        """Parse the JSON string written by ``to_json``.
 
         A JSON ``null`` or any value that is not a string is refused, because a port has
-        no default date to put in its place (D-01).
+        no default date to put in its place.
 
         Args:
             text: The JSON text, for example ``'"2081-04-15"'``.
