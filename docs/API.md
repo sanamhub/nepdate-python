@@ -1,9 +1,8 @@
-# `nepdate` and `nepdate_patro` (Python): API reference (v0.1)
+# `nepdate` and `nepdate_patro` (Python): API reference
 
-The complete public surface (`__all__` of each package) for v0.1, grouped like the hub's
-`spec/API.md`. A new public name needs this file changed in the same pull request, approved by
-the maintainer. Behaviour is specified in the hub's `spec/` directory; naming and error
-conventions are in ADR-0003. Every value type here is immutable and hashable, and uses
+The complete public surface (`__all__` of each package), grouped like the hub's
+[API list](https://github.com/sanamhub/nepdate/blob/main/spec/API.md). Behaviour follows the
+hub's [specification](https://github.com/sanamhub/nepdate/tree/main/spec). Every value type here is immutable and hashable, and uses
 `__slots__`. The distributions are `nepdate-core` (import `nepdate`) and `nepdate-patro` (import
 `nepdate_patro`).
 
@@ -33,7 +32,7 @@ datetime.date(2143, 4, 15)
 
 A `NepaliDate` is a Bikram Sambat date. The constructor validates the year, then the month, then
 the day, and raises `NepDateError` with the failing `ErrorKind`. There is no default or empty
-date: a value that exists is valid (D-01). Comparisons use chronological order and every
+date: a value that exists is valid. Comparisons use chronological order and every
 comparison with another type returns `NotImplemented`, so `==` is `False` and `<` raises
 `TypeError`, as with `datetime.date`.
 
@@ -79,7 +78,7 @@ class NepaliDate:
 `weekday` numbers Sunday as 0, the spec's numbering, unlike `datetime.date.weekday()`, which
 numbers Monday as 0. `day_of_year` counts from Baishakh 1 of the BS year. `year_length` is the
 sum of the twelve BS month lengths, 364 through 367; it replaces the Gregorian `IsLeapYear` of
-C# (D-12). `today`, `is_today`, `is_yesterday` and `is_tomorrow` read the clock in `tz`, and
+C#. `today`, `is_today`, `is_yesterday` and `is_tomorrow` read the clock in `tz`, and
 `None` means Nepal time (`Asia/Kathmandu`), not the host's zone.
 
 ```python
@@ -124,10 +123,10 @@ True
 
 The canonical text form is `YYYY-MM-DD`. `isoformat()` and `fromisoformat()` are the pair a
 `datetime.date` user expects, and `from_date()` / `to_date()` are the Gregorian pair. The
-`YYYYMMDD` integer form is kept from the C# `TypeConverter`, alongside the canonical text form (D-11). `to_json()` and
+`YYYYMMDD` integer form is kept from the C# `TypeConverter`, alongside the canonical text form. `to_json()` and
 `from_json()` are the native JSON hook: the value is already the JSON string, so a caller can
 write it into a document without another encoder. `__reduce__` makes `pickle` and `copy` work.
-The serialization object form, the XML serializer and the converter type are not ported (D-11).
+The serialization object form, the XML serializer and the converter type are not ported.
 
 ```text
 class NepaliDate:
@@ -161,7 +160,7 @@ True
 ```
 
 `from_json` refuses a JSON `null` and any value that is not a quoted date string, because there
-is no default date to put in its place (D-01).
+is no default date to put in its place.
 
 ### Batch conversion
 
@@ -191,7 +190,7 @@ A bad string stops the batch and raises `NepDateError`; nothing past it is conve
 Day arithmetic moves by Gregorian ordinal; month and year arithmetic stays on the BS calendar
 and reads the shared month-length table. `add_months` and `add_years` take an integer and an
 explicit `Overflow`: `CLAMP` caps the day at the target month's length, `SPILL` carries the
-excess into the following month (D-02, D-03). A negative count is the subtraction path. The
+excess into the following month. A negative count is the subtraction path. The
 result outside 1901-01-01 through 2199-12-30 raises `NepDateError`.
 
 ```text
@@ -226,7 +225,7 @@ NepaliDate(2082, 4, 15)
 ### Day difference and the `datetime.timedelta` operators
 
 `days_until(other)` is the signed count `other - self`, the direction of the hub's
-`days_between(a, b)` (D-07). `d - other` returns a `datetime.timedelta` in the C# direction,
+`days_between(a, b)`. `d - other` returns a `datetime.timedelta` in the C# direction,
 `self - other`, positive when `self` is later. The two directions answer different questions and
 are not interchangeable. `d + timedelta` and `d - timedelta` accept whole days only.
 
@@ -336,7 +335,7 @@ class Separator(enum.Enum):
 ```
 
 The month short names are `Bai`, `Jes`, `Asa`, `Shr`, `Bha`, `Aso`, `Kar`, `Man`, `Pou`, `Mag`,
-`Fal` and `Cha`; `Asa` and `Aso` fix the C# `Ash` collision for Ashad and Ashoj (D-04). Nepali
+`Fal` and `Cha`; `Asa` and `Aso` fix the C# `Ash` collision for Ashad and Ashoj. Nepali
 has no customary abbreviation, so `short_label` returns the full name for `Lang.NE`.
 
 The pattern tokens are `yyyy` and longer runs for the four-digit year, `y`, `yy` and `yyy` for
@@ -386,11 +385,11 @@ def to_nepali_digits(n: int, min_width: int = 0) -> str: ...
 
 `parse` is the strict parser: exactly year, month and day in that order. The separators are
 `-`, `/`, `.`, `_`, `\`, space, `|` and `।`. Devanagari digits are accepted and may be mixed
-with ASCII; a group is capped at four digits (D-05). Leading, trailing and repeated separators
+with ASCII; a group is capped at four digits. Leading, trailing and repeated separators
 are ignored. `fromisoformat` is the same parser under the name a `datetime.date` user expects.
 `parse_lenient` first tries the strict form, then applies the closed month-name
 list, era markers and the numeric orders of the hub's `PARSING.md` section 2; a two-digit year is
-never expanded (D-06). `try_parse` and `try_parse_lenient` are the non-throwing forms and return
+never expanded. `try_parse` and `try_parse_lenient` are the non-throwing forms and return
 `None` instead of raising.
 
 ```text
@@ -458,11 +457,11 @@ True
 ## 6. Ranges
 
 `DateRange` is an inclusive span of two valid dates. A start after the end is refused, so a
-range is never empty (D-01). `len(range)` is the number of days, `date in range` is containment,
+range is never empty. `len(range)` is the number of days, `date in range` is containment,
 and iterating yields every day in order. The set operations are value operations: `intersect`
 returns a range or `None`, `union` is the smallest covering range, and `difference` returns
 zero, one or two ranges. The splits clip the first and last piece to the range ends, and every
-day helper includes the last supported day instead of failing at it (D-16).
+day helper includes the last supported day instead of failing at it.
 
 ```text
 class DateRange:
@@ -543,7 +542,7 @@ Two ranges with the same bounds compare and hash equal. `repr` is the constructo
 A fiscal year starts on 1 Shrawan (month 4) and ends on the last day of Ashad (month 3) of the
 following BS year. `FiscalYear` is named by its starting BS year, so FY 2081/82 is
 `FiscalYear(2081)`. The quarters are Q1 Shrawan to Ashoj, Q2 Kartik to Poush, Q3 Magh to
-Chaitra, and Q4 Baishakh to Ashad of the next year (D-08). `FiscalYear.containing(d)` picks the
+Chaitra, and Q4 Baishakh to Ashad of the next year. `FiscalYear.containing(d)` picks the
 value from a date, and `quarter_range(q)` gives the quarter as a range.
 
 ```text
@@ -593,7 +592,7 @@ returns the quarter of the date.
 ## 8. Patro
 
 The tithi, holiday and event data is a separate distribution, `nepdate-patro`, which depends on
-the core (D-13). The core has no patro data and never imports `nepdate_patro`. `info(d)` returns
+the core. The core has no patro data and never imports `nepdate_patro`. `info(d)` returns
 one `CalendarInfo` per day and never raises: a day outside the coverage returns one shared empty
 value, not `None`. The data currently covers BS 2077-01-01 through 2084-08-20.
 
@@ -645,14 +644,14 @@ True
 
 These C# members have no Python equivalent, by the hub's decisions:
 
-- The `autoAdjust` constructor and parse overloads (D-05, D-06). Use `parse` or
+- The `autoAdjust` constructor and parse overloads. Use `parse` or
   `parse_lenient`.
-- A default or empty `NepaliDate` and an empty `DateRange` (D-01). An invalid date cannot be
+- A default or empty `NepaliDate` and an empty `DateRange`. An invalid date cannot be
   constructed, and a range always holds at least one day.
 - `CompareTo(object)` and `Equals(object)` overloads. Comparison is typed, and a foreign type
   returns `NotImplemented`.
-- `IsLeapYear()` (D-12), replaced by `year_length`.
-- The serialization object form, Newtonsoft, the XML serializer and `TypeConverter` (D-11).
+- `IsLeapYear()`, replaced by `year_length`.
+- The serialization object form, Newtonsoft, the XML serializer and `TypeConverter`.
   Use `isoformat`/`parse`, `to_json`/`from_json` and `to_ymd_int`/`from_ymd_int`.
-- The `GetFiscalYear*(fiscalYear, month)` helpers (D-08). Use `FiscalYear` and `quarter_range`.
+- The `GetFiscalYear*(fiscalYear, month)` helpers. Use `FiscalYear` and `quarter_range`.
 - The `weekday` numbering warning: Sunday is 0, not `datetime`'s Monday.

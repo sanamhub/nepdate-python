@@ -118,7 +118,7 @@ def parse_lenient(s: str, date_type: type[NepaliDate]) -> NepaliDate:
     """Parse the lenient form of PARSING §2.
 
     The lenient tables are imported on the first call, so ``import nepdate`` does not pay for
-    them (ADR-0002 §7).
+    them.
 
     Args:
         s: Human-written text, for example ``"15 Shrawan 2080"``.
